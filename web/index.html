@@ -88,14 +88,37 @@
     #cargando p { color: #cfcfcf; font: 500 14px system-ui, sans-serif; margin: 22px 0 0; letter-spacing: .3px; }
     #cargando .barra { width: 150px; height: 3px; background: rgba(255,255,255,.15); border-radius: 3px; margin-top: 14px; overflow: hidden; }
     #cargando .barra i { display: block; width: 40%; height: 100%; background: #E0A83A; border-radius: 3px; animation: ir 1.1s ease-in-out infinite; }
+    #cargando .logo { position: relative; display: inline-block; line-height: 0; }
+    #cargando .gorro { display: none; position: absolute; width: 106px; top: -58px; right: -36px; transform: rotate(22deg); filter: drop-shadow(0 3px 4px rgba(0,0,0,.35)); }
+    #cargando.navidad .gorro { display: block; }
+    #cargando .nieve { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    #cargando .nieve i { position: absolute; top: -10px; border-radius: 50%; background: #fff; animation: caer linear infinite; }
+    @keyframes caer { to { transform: translate3d(var(--vaiven), calc(100vh + 20px), 0); } }
     @keyframes ir { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
   </style>
   <div id="cargando">
-    <img src="icons/Icon-192.png" alt="Daniel's Barber Shop">
+    <div class="nieve"></div>
+    <span class="logo">
+      <img src="icons/Icon-192.png" alt="Daniel's Barber Shop">
+      <svg class="gorro" viewBox="0 0 100 86" aria-hidden="true"><defs><linearGradient id="rojoGorro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EF4444"/><stop offset="1" stop-color="#B91C1C"/></linearGradient></defs><path d="M10 69 Q20 5 90 12 Q86 36 92 69 Z" fill="url(#rojoGorro)"/><rect x="0" y="61" width="100" height="23" rx="11.5" fill="#E5E7EB"/><rect x="0" y="58" width="100" height="23" rx="11.5" fill="#fff"/><circle cx="90" cy="14" r="12" fill="#E5E7EB"/><circle cx="90" cy="12" r="12" fill="#fff"/></svg>
+    </span>
     <p>Cargando el sistema…</p>
     <div class="barra"><i></i></div>
   </div>
   <script>
+    (function () {
+      var hoy = new Date();
+      if (!(hoy.getMonth() === 11 || (hoy.getMonth() === 0 && hoy.getDate() <= 6))) return;
+      var c = document.getElementById('cargando');
+      c.className = 'navidad';
+      var nieve = c.querySelector('.nieve');
+      for (var k = 0; k < 40; k++) {
+        var copo = document.createElement('i');
+        var t = 1.5 + Math.random() * 3;
+        copo.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + t + 'px;height:' + t + 'px;opacity:' + (0.4 + Math.random() * 0.5) + ';--vaiven:' + (Math.random() * 40 - 20) + 'px;animation-duration:' + (6 + Math.random() * 8) + 's;animation-delay:-' + (Math.random() * 14) + 's';
+        nieve.appendChild(copo);
+      }
+    })();
     window.addEventListener('flutter-first-frame', function () {
       var c = document.getElementById('cargando');
       if (!c) return;

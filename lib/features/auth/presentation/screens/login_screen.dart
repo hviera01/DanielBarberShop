@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform, Tar
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../../core/widgets/decoracion_navidad.dart';
 import '../../../../core/utils/face_id_storage.dart';
 import '../../../../core/utils/webauthn.dart';
 import '../../../../core/widgets/face_id_icon.dart';
@@ -129,6 +130,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               ),
             ),
           ),
+          if (esTemporadaNavidad) const NevadaNavidad(),
           Center(
             child: SingleChildScrollView(
               child: Container(
@@ -155,7 +157,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Container(
+                          GorroNavidadSobreLogo(
+                            lado: 108,
+                            logo: Container(
                             width: 108,
                             height: 108,
                             decoration: BoxDecoration(
@@ -183,6 +187,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                 fit: BoxFit.contain,
                               ),
                             ),
+                          ),
                           ),
                           const SizedBox(height: 26),
                           Text(
