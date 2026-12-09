@@ -169,7 +169,7 @@ class _AppShellState extends ConsumerState<AppShell> {
                     ? const SizedBox()
                     : IndexedStack(
                         index: tabsState.indiceActivo,
-                        children: tabsState.tabs.map((t) => t.contenido).toList(),
+                        children: tabsState.tabs.map((t) => KeyedSubtree(key: ValueKey('tab_${t.id}'), child: t.contenido)).toList(),
                       ),
               ),
             ],
